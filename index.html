@@ -5,28 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Siddharth Sirohi</title>
     <meta name="description" content="Siddharth Sirohi — early ventures, products built and sold, based in Bengaluru.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@300;400;500&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#030716">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23030716'/%3E%3Cg fill='%237aa8ff'%3E%3Ccircle cx='16' cy='7' r='1.6'/%3E%3Ccircle cx='16' cy='12' r='3'/%3E%3Ccircle cx='10' cy='17' r='2'/%3E%3Ccircle cx='22' cy='17' r='2'/%3E%3Ccircle cx='16' cy='21' r='5'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="preload" href="fonts/m-plus-rounded-1c-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script>
+        (function (d) {
+            d.classList.add('js');
+            // First visit this session gets the boot sequence.
+            try {
+                var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]still/.test(location.search);
+                if (!calm && !sessionStorage.getItem('booted')) {
+                    d.classList.add('boot');
+                    sessionStorage.setItem('booted', '1');
+                }
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
+    <script type="module" src="main.js"></script>
 </head>
 <body>
-    <main class="content">
-        <h1>Hi, I'm Siddharth Sirohi.</h1>
+    <div class="fog" aria-hidden="true"><i></i><i></i></div>
+    <canvas class="glow" aria-hidden="true"></canvas>
+    <canvas class="field" aria-hidden="true"></canvas>
+    <i class="spark" aria-hidden="true"></i>
+    <p class="cval" aria-hidden="true"></p>
 
-        <p>I work in early ventures. I have built products, and I have sold products. I am working on getting better at both.</p>
+    <main>
+        <section id="bio" class="bio">
+            <h1 class="reveal r1">Hi, I'm Siddharth Sirohi.</h1>
 
-        <p>I am 22 and I live in Bengaluru, India. I studied Electrical and Electronics Engineering + Economics at BITS Pilani (Pilani campus). I graduate in July 2027.</p>
+            <p class="reveal r3">I&rsquo;ve never worked at a place where I wasn&rsquo;t <span data-shape="early" tabindex="0">firstname@companyname.tld</span>. I have <span data-shape="sierpinski" tabindex="0">built products</span>, and I have <span data-shape="phyllotaxis" tabindex="0">sold products</span>. I am working on getting better at both.</p>
 
-        <p class="work">I&rsquo;m currently working at <a href="https://tellm.co/">M</a>. Previously, I have worked at <a href="https://www.sarvam.ai/">Sarvam</a>, <a href="https://www.anthriq.com/">Anthriq</a>, <a href="https://www.industrial47.com/">Industrial47</a>, and <a class="nowrap" href="https://www.conquestbits.org/">Conquest</a>.</p>
+            <p class="reveal r3">I am 22 and I live in <span data-shape="tree" tabindex="0">Bengaluru</span>, India. I studied <span data-shape="scope" tabindex="0">Electrical and Electronics Engineering</span> + <span data-shape="lorenz" tabindex="0">Economics</span> at BITS Pilani. I graduate in July 2027.</p>
+        </section>
 
-        <p class="interests">Reading well lets me write well. Working out gives me energy. Music moves me, but I love silence most.</p>
+        <section id="saves" class="saves reveal r4" aria-labelledby="saves-label">
+            <p class="label" id="saves-label">Saves</p>
+            <ol class="cards">
+                <li>
+                    <a class="card" href="https://tellm.co/" style="--shell: 232 240 255; --a: .16; --lit: 150 200 255">
+                        <i class="pcb"></i>
+                        <i class="grip"></i>
+                        <i class="led"></i>
+                        <span class="sticker">
+                            <span class="co">M</span>
+                            <span class="role">Founder&rsquo;s Office</span>
+                            <span class="sr">(current)</span>
+                        </span>
+                        <i class="pins"></i>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="https://www.sarvam.ai/" style="--shell: 48 84 196; --a: .6">
+                        <i class="pcb"></i>
+                        <i class="grip"></i>
+                        <span class="sticker">
+                            <span class="co">Sarvam</span>
+                            <span class="role">Product Engineer</span>
+                        </span>
+                        <i class="pins"></i>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="https://www.anthriq.com/" style="--shell: 24 150 118; --a: .55">
+                        <i class="pcb"></i>
+                        <i class="grip"></i>
+                        <span class="sticker">
+                            <span class="co">Anthriq</span>
+                            <span class="role">Founders&rsquo; Office</span>
+                        </span>
+                        <i class="pins"></i>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="https://www.industrial47.com/" style="--shell: 26 28 34; --a: .94; --lit: 150 160 190">
+                        <i class="pcb"></i>
+                        <i class="grip"></i>
+                        <span class="sticker">
+                            <span class="co">Industrial<wbr>47</span>
+                            <span class="role">Writer</span>
+                        </span>
+                        <i class="pins"></i>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="https://www.conquestbits.org/" style="--shell: 190 34 50; --a: .6">
+                        <i class="pcb"></i>
+                        <i class="grip"></i>
+                        <span class="sticker">
+                            <span class="co">Conquest</span>
+                            <span class="role">Partnerships Lead</span>
+                        </span>
+                        <i class="pins"></i>
+                    </a>
+                </li>
+            </ol>
+        </section>
 
-        <p class="contact">You can reach out to me on <a href="https://x.com/sirohisid">X</a>, <a href="https://www.linkedin.com/in/siddharth-sirohi/">LinkedIn</a>, or <a href="mailto:thesiddharthsirohi@gmail.com">email</a>.</p>
+        <section id="contact" class="contact reveal r4">
+            <p>You can reach out to me on <a href="https://x.com/sirohisid">X</a>, <a href="https://www.linkedin.com/in/siddharth-sirohi/">LinkedIn</a>, or <a href="mailto:thesiddharthsirohi@gmail.com">email</a>.</p>
+        </section>
     </main>
 
-    <footer>
-        <p class="signature">Siddharth Sirohi</p>
+    <footer class="hud reveal r4">
+        <time class="clock"></time>
+        <span class="prompt" hidden>Press any key</span>
+        <span class="hints" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Move <kbd>↵</kbd> Open <kbd>M</kbd> Sound</span>
+        <button class="sound" type="button" aria-pressed="true" aria-label="Sound">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+                <defs>
+                    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#ffffff"/>
+                        <stop offset=".5" stop-color="#bcd0f7"/>
+                        <stop offset=".51" stop-color="#7f9fe6"/>
+                        <stop offset="1" stop-color="#c4d6ff"/>
+                    </linearGradient>
+                </defs>
+                <path class="cone" d="M4 12.5h5.5L17 6v20l-7.5-6.5H4z"/>
+                <g class="waves">
+                    <path d="M21 12.5a5 5 0 0 1 0 7"/>
+                    <path d="M24 9.5a9.5 9.5 0 0 1 0 13"/>
+                    <path d="M27 6.5a14 14 0 0 1 0 19"/>
+                </g>
+                <path class="mute" d="M21.5 12.5l7 7m0-7l-7 7"/>
+            </svg>
+        </button>
     </footer>
 
 <!-- 100% privacy-first analytics -->
